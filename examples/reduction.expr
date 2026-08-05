@@ -1,0 +1,9 @@
+// Reduction invariant extraction
+dim N;
+index i in 0..N;
+tensor A[N]: f32;
+tensor Output[1]: f32;
+Output[0] =
+    sum(i in 0..N,
+        (A[i] * x + A[i] * y) / sqrt(k)
+    );

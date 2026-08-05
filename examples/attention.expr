@@ -1,0 +1,30 @@
+// Simplified multi-head attention score computation
+dim B;
+dim L;
+dim D;
+dim H;
+dim K;
+index b in 0..B;
+index l in 0..L;
+index m in 0..L;
+index h in 0..H;
+index i in 0..K;
+index j in 0..D;
+tensor X[B, L, D]: f32;
+tensor WQ[H, D, K]: f32;
+tensor WK[H, D, K]: f32;
+tensor Q[B, L, H, K]: f32;
+tensor Key[B, L, H, K]: f32;
+tensor Score[B, H, L, L]: f32;
+Q[b, l, h, i] =
+    sum(j in 0..D,
+        X[b, l, j] * WQ[h, j, i]
+    );
+Key[b, m, h, i] =
+    sum(j in 0..D,
+        X[b, m, j] * WK[h, j, i]
+    );
+Score[b, h, l, m] =
+    sum(i in 0..K,
+        Q[b, l, h, i] * Key[b, m, h, i]
+    ) / sqrt(K);

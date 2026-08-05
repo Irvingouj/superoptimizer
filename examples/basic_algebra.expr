@@ -1,0 +1,7 @@
+// Basic algebra: identity elimination
+dim N;
+index i in 0..N;
+tensor A[N]: f32;
+tensor Output[N]: f32;
+Output[i] =
+    A[i] * 1 + 0;

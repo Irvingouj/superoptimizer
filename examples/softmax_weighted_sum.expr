@@ -1,0 +1,27 @@
+// Stable softmax weighted sum with loop-invariant denominator
+dim L;
+dim D;
+index l in 0..L;
+index m in 0..L;
+index n in 0..L;
+index r in 0..D;
+tensor Score[L, L]: f32;
+tensor V[L, D]: f32;
+tensor MaxScore[L]: f32;
+tensor ExpScore[L, L]: f32;
+tensor Denom[L]: f32;
+tensor Output[L, D]: f32;
+MaxScore[l] =
+    max(m in 0..L,
+        Score[l, m]
+    );
+ExpScore[l, m] =
+    exp(Score[l, m] - MaxScore[l]);
+Denom[l] =
+    sum(n in 0..L,
+        ExpScore[l, n]
+    );
+Output[l, r] =
+    sum(m in 0..L,
+        ExpScore[l, m] / Denom[l] * V[m, r]
+    );

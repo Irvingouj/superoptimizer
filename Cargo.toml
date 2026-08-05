@@ -1,0 +1,30 @@
+[package]
+name = "scalar-opt"
+version = "0.1.0"
+edition = "2024"
+description = "Prototype symbolic indexed-scalar optimizer for tensor-style mathematical expressions"
+license = "MIT"
+readme = "README.md"
+default-run = "scalar-opt"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+indexmap = { version = "2", features = ["serde"] }
+rustc-hash = "2"
+rand = { version = "0.8", features = ["std_rng"] }
+rand_chacha = "0.3"
+
+[dev-dependencies]
+pretty_assertions = "1"
+proptest = "1"
+
+[[bin]]
+name = "scalar-opt"
+path = "src/main.rs"
+
+[lib]
+name = "scalar_opt"
+path = "src/lib.rs"
